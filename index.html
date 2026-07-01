@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VADGOD INGS — Ingeniería Civil, Planos &amp; Construcción</title>
+<meta name="description" content="VADGOD INGS — Estudio de ingeniería civil: planos, construcciones y capacitaciones técnicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VADGOD INGS — design tokens
+   ============================================================ */
+:root{
+  --navy:        #0a1f3d;
+  --navy-deep:   #061325;
+  --navy-light:  #16335e;
+  --gold:        #c9a227;
+  --gold-light:  #e3c468;
+  --paper:       #faf8f4;
+  --concrete:    #ece7dd;
+  --ink:         #161a1f;
+  --steel:       #7c8794;
+  --line:        rgba(10,31,61,.14);
+  --line-soft:   rgba(10,31,61,.07);
+
+  --display: "Big Shoulders Display", sans-serif;
+  --body:    "Inter", sans-serif;
+  --mono:    "JetBrains Mono", monospace;
+
+  --container: 1240px;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+}
+body{
+  margin:0;
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;margin:0;padding:0;}
+h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:700;letter-spacing:.01em;}
+p{margin:0;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 32px;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;height:1px;background:var(--gold);
+  display:inline-block;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:22px 0;
+  transition:padding .35s ease, background .35s ease, box-shadow .35s ease;
+}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{
+  width:38px;height:38px;border:1.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-weight:600;font-size:13px;color:var(--gold);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+.brand-mark span{transform:rotate(-45deg);}
+.brand-text{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.03em;color:var(--paper);line-height:1;}
+.brand-text small{display:block;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.22em;color:var(--gold-light);margin-top:4px;}
+
+nav.links{display:flex;align-items:center;gap:38px;}
+nav.links a{
+  font-size:14px;font-weight:500;color:var(--paper);
+  position:relative;padding-bottom:4px;
+}
+nav.links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--gold);
+  transition:width .3s ease;
+}
+nav.links a:hover::after{width:100%;}
+
+.nav-cta{
+  font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.04em;
+  color:var(--navy-deep);background:var(--gold);
+  padding:11px 20px;
+  border:1px solid var(--gold);
+  transition:background .25s ease,color .25s ease,transform .2s ease;
+}
+.nav-cta:hover{background:transparent;color:var(--gold);transform:translateY(-1px);}
+
+header.nav.scrolled{background:rgba(10,19,37,.92);backdrop-filter:blur(10px);padding:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.25);}
+
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;position:relative;z-index:300;}
+.burger span{width:24px;height:2px;background:var(--paper);transition:transform .3s ease, opacity .3s ease;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 75% 18%, rgba(201,162,39,.15), transparent 45%),
+    linear-gradient(180deg, rgba(6,19,37,0.85) 0%, rgba(10,31,61,0.75) 55%, rgba(22,51,94,0.7) 100%),
+    url('https://blogs.ucontinental.edu.pe/wp-content/uploads/2022/06/shutterstock_1681631557-696x464.jpg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding-top:120px;
+  padding-bottom:80px;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:54px 54px;
+  background-position:center;
+  opacity:.16;
+  mask-image:linear-gradient(180deg, transparent, black 25%, black 80%, transparent);
+}
+.hero .wrap{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+}
+.hero-copy .eyebrow{color:var(--gold-light);margin-bottom:26px;}
+.hero-copy h1{
+  font-size:clamp(46px, 6.1vw, 84px);
+  line-height:.96;
+  color:var(--paper);
+  text-transform:uppercase;
+}
+.hero-copy h1 em{
+  font-style:normal;color:var(--gold);
+  display:block;
+}
+.hero-copy .lede{
+  margin-top:26px;max-width:480px;
+  font-size:17px;line-height:1.65;color:rgba(250,248,244,.72);
+}
+.hero-actions{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 28px;
+  font-size:14px;font-weight:600;letter-spacing:.02em;
+  border:1px solid transparent;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn-gold{background:var(--gold);color:var(--navy-deep);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(201,162,39,.55);}
+.btn-ghost{border-color:rgba(250,248,244,.3);color:var(--paper);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-light);transform:translateY(-2px);}
+.btn svg{width:18px;height:18px;}
+
+.hero-meta{
+  margin-top:62px;display:flex;gap:38px;flex-wrap:wrap;
+  padding-top:26px;border-top:1px solid rgba(250,248,244,.14);
+  max-width:520px;
+}
+.hero-meta div{font-family:var(--mono);}
+.hero-meta b{display:block;color:var(--gold-light);font-size:21px;font-weight:600;}
+.hero-meta span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,248,244,.5);}
+
+/* hero signature illustration */
+.hero-art{position:relative;}
+.title-block{
+  position:absolute;left:0;bottom:-34px;
+  font-family:var(--mono);font-size:10px;color:rgba(250,248,244,.55);
+  border:1px solid rgba(250,248,244,.18);
+  padding:10px 14px;letter-spacing:.06em;
+  display:flex;gap:18px;
+  background:rgba(6,19,37,.4);backdrop-filter:blur(4px);
+}
+.title-block b{color:var(--gold-light);font-weight:500;}
+.art-frame{position:relative;border:1px solid rgba(250,248,244,.16);padding:18px;background:rgba(250,248,244,.02);}
+.art-frame::before,.art-frame::after{
+  content:"";position:absolute;width:14px;height:14px;border:1.5px solid var(--gold);
+}
+.art-frame::before{top:-1px;left:-1px;border-right:none;border-bottom:none;}
+.art-frame::after{bottom:-1px;right:-1px;border-left:none;border-top:none;}
+
+#hero-svg .draft{
+  fill:none;stroke:rgba(250,248,244,.55);stroke-width:1.4;
+  stroke-dasharray:2400;stroke-dashoffset:2400;
+  animation:draw 2.6s ease forwards .3s;
+}
+#hero-svg .built{
+  fill:var(--navy-light); stroke:var(--gold); stroke-width:1;
+  opacity:0;
+  transform-origin:bottom;
+  animation:rise 1.1s cubic-bezier(.16,.84,.44,1) forwards 2.4s;
+}
+#hero-svg .gold-fill{fill:var(--gold);opacity:0;animation:fadein .8s ease forwards 3s;}
+#hero-svg .crane-cable{
+  stroke:var(--gold-light);stroke-width:1;stroke-dasharray:200;stroke-dashoffset:200;
+  animation:draw 1s ease forwards 1s;
+}
+#hero-svg .blink{animation:blink 1.6s ease-in-out infinite 3.4s;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+@keyframes rise{from{opacity:0;transform:scaleY(.2);}to{opacity:1;transform:scaleY(1);}}
+@keyframes fadein{to{opacity:1;}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+.scroll-cue{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(250,248,244,.45);
+  z-index:2;
+}
+.scroll-cue .line{width:1px;height:34px;background:linear-gradient(rgba(250,248,244,.5),transparent);animation:scrollline 1.8s ease-in-out infinite;}
+@keyframes scrollline{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* ============================================================
+   REVEAL UTILITY
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============================================================
+   STATS STRIP
+   ============================================================ */
+.stats{background:var(--navy-deep);color:var(--paper);padding:0;}
+.stats .wrap{
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat{
+  padding:46px 28px;border-left:1px solid rgba(250,248,244,.1);
+  text-align:left;
+}
+.stat:first-child{border-left:none;}
+.stat b{
+  font-family:var(--display);font-weight:800;font-size:48px;color:var(--gold);
+  display:block;line-height:1;
+}
+.stat span{
+  display:block;margin-top:12px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:rgba(250,248,244,.62);
+}
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+section{padding:130px 0;position:relative;}
+.sec-head{max-width:680px;margin-bottom:66px;}
+.sec-head h2{font-size:clamp(34px,4vw,52px);text-transform:uppercase;color:var(--navy);line-height:1.02;margin-top:18px;}
+.sec-head p{margin-top:18px;font-size:16px;line-height:1.7;color:var(--steel);}
+.sec-head.on-dark h2{color:var(--paper);}
+.sec-head.on-dark .eyebrow{color:var(--gold-light);}
+.sec-head.on-dark p{color:rgba(250,248,244,.62);}
+
+/* ============================================================
+   SERVICIOS — blueprint sheet cards
+   ============================================================ */
+.servicios{background:var(--paper);}
+.sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);}
+.sheet{
+  background:#fff;
+  border-right:1px solid var(--line);
+  padding:0;
+  position:relative;
+  transition:background .35s ease;
+}
+.sheet:last-child{border-right:none;}
+.sheet-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 26px;background:var(--navy);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:rgba(250,248,244,.7);
+}
+.sheet-head b{color:var(--gold-light);font-weight:500;}
+.sheet-body{padding:40px 30px 44px;}
+.sheet-num{
+  font-family:var(--mono);font-size:13px;color:var(--gold);margin-bottom:18px;display:block;
+}
+.sheet-body h3{font-size:27px;color:var(--navy);text-transform:uppercase;margin-bottom:16px;}
+.sheet-body p{font-size:14.5px;line-height:1.75;color:var(--steel);margin-bottom:22px;}
+.sheet-list{display:flex;flex-direction:column;gap:9px;margin-bottom:8px;}
+.sheet-list li{
+  font-size:13.5px;color:var(--ink);display:flex;align-items:baseline;gap:10px;
+}
+.sheet-list li::before{content:"—";color:var(--gold);font-weight:700;}
+.sheet:hover{background:var(--concrete);}
+.sheet:hover .sheet-body h3{color:var(--gold);}
+
+/* ============================================================
+   PROCESO
+   ============================================================ */
+.proceso{background:var(--concrete);}
+.proc-track{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+.proc-track::before{
+  content:"";position:absolute;top:13px;left:0;right:0;height:1px;
+  background:repeating-linear-gradient(90deg, var(--steel) 0 8px, transparent 8px 16px);
+  opacity:.5;
+}
+.proc-step{padding-right:24px;position:relative;}
+.proc-step .num{
+  width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gold-light);
+  font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:1;margin-bottom:24px;
+}
+.proc-step h4{font-size:19px;color:var(--navy);text-transform:uppercase;margin-bottom:10px;}
+.proc-step p{font-size:13.5px;line-height:1.65;color:var(--steel);}
+
+/* ============================================================
+   OBRAS — abstract geometric project cards (no stock photos)
+   ============================================================ */
+.obras{background:var(--paper);}
+.obras-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.obra-card{
+  border:1px solid var(--line);background:#fff;overflow:hidden;
+}
+.obra-art{
+  height:230px;position:relative;overflow:hidden;
+  background:var(--navy);
+}
+.obra-art svg, .obra-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.obra-tag{
+  position:absolute;top:14px;left:14px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--navy-deep);
+  background:var(--gold);padding:5px 10px;text-transform:uppercase;
+}
+.obra-info{padding:22px 24px 26px;}
+.obra-info .meta{
+  font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:.06em;
+  display:flex;justify-content:space-between;margin-bottom:10px;
+}
+.obra-info h4{font-size:20px;color:var(--navy);text-transform:uppercase;}
+
+/* ============================================================
+   CAPACITACIONES
+   ============================================================ */
+.capacitaciones{background:var(--navy-deep);color:var(--paper);}
+.cap-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1px;background:rgba(250,248,244,.12);}
+.cap-card{background:var(--navy-deep);padding:40px 34px;display:flex;flex-direction:column;}
+.cap-card.featured{background:var(--navy-light);}
+.cap-level{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);
+  margin-bottom:18px;
+}
+.cap-card h4{font-size:24px;text-transform:uppercase;margin-bottom:14px;}
+.cap-card p{font-size:13.5px;line-height:1.7;color:rgba(250,248,244,.6);flex-grow:1;}
+.cap-foot{
+  margin-top:24px;display:flex;justify-content:space-between;align-items:center;
+  padding-top:18px;border-top:1px solid rgba(250,248,244,.14);
+  font-family:var(--mono);font-size:12px;
+}
+.cap-foot a{color:var(--gold);font-weight:500;display:flex;align-items:center;gap:6px;}
+.cap-foot a:hover{color:var(--gold-light);}
+
+/* ============================================================
+   TESTIMONIOS
+   ============================================================ */
+.testimonios{background:var(--concrete);}
+.test-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center;}
+.test-quote{
+  font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,32px);
+  color:var(--navy);line-height:1.3;
+}
+.test-quote span{color:var(--gold);}
+.test-who{margin-top:24px;font-family:var(--mono);font-size:12.5px;color:var(--steel);}
+.client-marks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.client-mark{
+  background:var(--paper);padding:28px 18px;text-align:center;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--steel);
+  display:flex;align-items:center;justify-content:center;min-height:100px;
+}
+.client-mark img{max-height:45px;max-width:140px;filter:grayscale(100%) opacity(0.5);transition:filter .3s ease;}
+.client-mark:hover img{filter:grayscale(0%) opacity(1);}
+
+/* ============================================================
+   CONTACTO
+   ============================================================ */
+.contacto{background:var(--navy);color:var(--paper);}
+.contacto .sec-head.on-dark{margin-bottom:50px;}
+.contact-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;}
+.contact-info dl{display:grid;gap:26px;}
+.contact-info dt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px;
+}
+.contact-info dd{margin:0;font-size:16px;color:rgba(250,248,244,.85);}
+.contact-whats{
+  margin-top:38px;display:inline-flex;align-items:center;gap:12px;
+  padding:16px 22px;border:1px solid rgba(250,248,244,.25);
+  transition:border-color .25s ease, background .25s ease;
+}
+.contact-whats:hover{border-color:var(--gold);background:rgba(201,162,39,.08);}
+.contact-whats svg{width:22px;height:22px;color:#25D366;}
+
+form.cform{display:grid;gap:18px;}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.cform label{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(250,248,244,.55);margin-bottom:8px;display:block;
+}
+.cform input,.cform textarea,.cform select{
+  width:100%;background:transparent;border:none;border-bottom:1px solid rgba(250,248,244,.25);
+  color:var(--paper);font-family:var(--body);font-size:15px;padding:10px 2px;
+  transition:border-color .25s ease;
+}
+.cform select option{color:#111;}
+.cform input:focus,.cform textarea:focus,.cform select:focus{border-color:var(--gold);outline:none;}
+.cform textarea{resize:vertical;min-height:90px;}
+.cform .submit{
+  margin-top:8px;justify-self:start;
+  background:var(--gold);color:var(--navy-deep);border:none;
+  padding:16px 32px;font-size:14px;font-weight:600;letter-spacing:.02em;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.cform .submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(201,162,39,.5);}
+.form-note{font-family:var(--mono);font-size:11.5px;color:rgba(250,248,244,.45);margin-top:4px;}
+
+/* ============================================================
+   NOSOTROS
+   ============================================================ */
+.nosotros{background:var(--paper);}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.team-card{background:#fff;border:1px solid var(--line);overflow:hidden;}
+.team-card img{width:100%;height:320px;object-fit:cover;filter:grayscale(100%);transition:transform .4s ease, filter .4s ease;}
+.team-card:hover img{filter:grayscale(0%);transform:scale(1.03);}
+.team-info{padding:24px;position:relative;z-index:2;background:#fff;}
+.team-info h4{font-size:20px;color:var(--navy);text-transform:uppercase;margin-bottom:4px;}
+.team-info span{font-family:var(--mono);font-size:11.5px;color:var(--steel);letter-spacing:.06em;}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq{background:var(--concrete);}
+.faq .sec-head{text-align:center;margin:0 auto 50px;}
+.faq-list{border-top:1px solid var(--line);max-width:800px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-question{
+  width:100%;text-align:left;background:none;border:none;
+  padding:26px 0;display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--body);font-size:17px;font-weight:600;color:var(--navy);
+}
+.faq-question svg{width:24px;height:24px;fill:var(--gold);transition:transform .3s ease;}
+.faq-question.active svg{transform:rotate(180deg);}
+.faq-answer{
+  max-height:0;overflow:hidden;transition:max-height .4s ease, padding .4s ease;
+}
+.faq-answer p{font-size:15px;line-height:1.7;color:var(--steel);padding-bottom:0;}
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding-bottom:26px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--navy-deep);color:rgba(250,248,244,.6);padding:54px 0 32px;border-top:1px solid rgba(201,162,39,.25);}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:30px;padding-bottom:38px;border-bottom:1px solid rgba(250,248,244,.1);}
+.foot-links{display:flex;gap:54px;flex-wrap:wrap;}
+.foot-col h5{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px;}
+.foot-col a{display:block;font-size:13.5px;margin-bottom:9px;color:rgba(250,248,244,.62);}
+.foot-col a:hover{color:var(--gold-light);}
+.foot-bottom{display:flex;justify-content:space-between;padding-top:24px;font-family:var(--mono);font-size:11.5px;flex-wrap:wrap;gap:10px;color:rgba(250,248,244,.4);}
+
+/* ============================================================
+   FLOATING WHATSAPP BUTTON
+   ============================================================ */
+.wa-float{
+  position:fixed;right:26px;bottom:26px;z-index:300;
+  width:60px;height:60px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.3);
+  transition:transform .25s ease;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:30px;height:30px;fill:#fff;}
+.wa-float::before{
+  content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;
+  animation:pulse 2.2s ease-out infinite;z-index:-1;
+}
+@keyframes pulse{0%{transform:scale(1);opacity:.55;}100%{transform:scale(1.9);opacity:0;}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  nav.links,.nav-cta{display:none;}
+  nav.links.open{
+    display:flex;flex-direction:column;position:fixed;
+    top:0;right:0;bottom:0;width:74%;
+    background:var(--navy-deep);padding:100px 36px;gap:28px;
+    z-index:250;box-shadow:-10px 0 30px rgba(0,0,0,.5);
+  }
+  .burger{display:flex;}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .hero .wrap{grid-template-columns:1fr;}
+  .hero-art{display:none;}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(3){border-left:none;}
+  .stat{border-bottom:1px solid rgba(250,248,244,.1);}
+  .sheet-grid{grid-template-columns:1fr;}
+  .sheet{border-right:none;border-bottom:1px solid var(--line);}
+  .proc-track{grid-template-columns:repeat(2,1fr);row-gap:36px;}
+  .proc-track::before{display:none;}
+  .obras-grid{grid-template-columns:repeat(2,1fr);}
+  .cap-grid{grid-template-columns:1fr;}
+  .test-wrap{grid-template-columns:1fr;gap:36px;}
+  .client-marks{grid-template-columns:repeat(3,1fr);}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-wrap{grid-template-columns:1fr;gap:44px;}
+}
+@media (max-width:620px){
+  .wrap{padding:0 22px;}
+  section{padding:90px 0;}
+  .obras-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr;}
+  .client-marks{grid-template-columns:repeat(2,1fr);}
+  .cform .row2{grid-template-columns:1fr;}
+  .foot-top{flex-direction:column;}
+  .foot-links{gap:30px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+============================================================ -->
+<header class="nav" id="siteNav">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <div class="brand-mark"><span>V</span></div>
+      <div class="brand-text">VADGOD INGS<small>Ingeniería &amp; Construcción</small></div>
+    </a>
+    <nav class="links">
+      <a href="#servicios">Servicios</a>
+      <a href="#obras">Obras</a>
+      <a href="#capacitaciones">Capacitaciones</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="nav-cta">Solicitar cotización</a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Estudio de ingeniería civil</p>
+      <h1>Construimos<br>lo que <em>diseñamos.</em></h1>
+      <p class="lede">VADGOD INGS convierte planos en obras: diseño estructural, ejecución de proyectos y capacitación técnica para ingenieros, maestros de obra y empresas constructoras.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/51999999999?text=Hola%20VADGOD%20INGS%2C%20quiero%20una%20cotizaci%C3%B3n" class="btn btn-gold" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.46 1.29 4.92L2 22l5.31-1.39a9.86 9.86 0 0 0 4.73 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.42 5.83c0 4.55-3.7 8.2-8.25 8.2zm4.52-6.16c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.39-1.99-1.24-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.36-.77-1.86-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.06 0 1.22.89 2.4 1.01 2.56.12.17 1.74 2.74 4.27 3.74.6.26 1.06.41 1.43.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          WhatsApp directo
+        </a>
+        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>15+</b><span>Años de experiencia</span></div>
+        <div><b>120+</b><span>Clientes atendidos</span></div>
+        <div><b>85+</b><span>Obras entregadas</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-frame">
+        <svg id="hero-svg" viewBox="0 0 480 460" xmlns="http://www.w3.org/2000/svg">
+          <!-- crane -->
+          <path class="draft" d="M40 430 L40 60 L300 60 M40 100 L90 100 L90 60" />
+          <line class="crane-cable" x1="230" y1="60" x2="230" y2="170" />
+          <circle class="blink" cx="230" cy="172" r="4" fill="#c9a227"/>
+          <!-- blueprint outline of building (draft) -->
+          <path class="draft" d="M120 430 L120 200 L180 200 L180 160 L260 160 L260 200 L320 200 L320 430 Z" />
+          <path class="draft" d="M150 430 L150 380 L180 380 L180 430 M210 430 L210 380 L240 380 L240 430 M270 430 L270 380 L300 380 L300 430" />
+          <path class="draft" d="M150 350 L180 350 M150 320 L180 320 M150 290 L180 290 M150 260 L180 260 M150 230 L180 230" />
+          <path class="draft" d="M210 350 L240 350 M210 320 L240 320 M210 290 L240 290 M210 260 L240 260 M210 230 L240 230 M210 190 L240 190" />
+          <path class="draft" d="M270 350 L300 350 M270 320 L300 320 M270 290 L300 290 M270 260 L300 260 M270 230 L300 230" />
+          <!-- built solid version rising -->
+          <g class="built">
+            <rect x="120" y="200" width="200" height="230" />
+            <rect x="180" y="160" width="80" height="40" />
+            <g opacity=".65">
+              <rect x="150" y="230" width="30" height="20" fill="#c9a227" class="gold-fill" />
+              <rect x="210" y="190" width="30" height="20" fill="#c9a227" class="gold-fill" />
+              <rect x="270" y="260" width="30" height="20" fill="#c9a227" class="gold-fill" />
+            </g>
+          </g>
+          <line class="draft" x1="30" y1="430" x2="440" y2="430" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <div class="title-block">
+        <span><b>PROYECTO</b><br>VADGOD INGS</span>
+        <span><b>ESCALA</b><br>1:100</span>
+        <span><b>HOJA</b><br>01 / 01</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<!-- ============================================================
+     STATS
+============================================================ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b data-count="15" data-suffix="+">0</b><span>Años de experiencia</span></div>
+    <div class="stat"><b data-count="120" data-suffix="+">0</b><span>Clientes atendidos</span></div>
+    <div class="stat"><b data-count="85" data-suffix="+">0</b><span>Obras entregadas</span></div>
+    <div class="stat"><b data-count="600" data-suffix="+">0</b><span>Profesionales capacitados</span></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICIOS
+============================================================ -->
+<section id="servicios" class="servicios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Lo que hacemos</p>
+      <h2>Tres disciplinas,<br>un mismo estándar.</h2>
+      <p>De la línea en el plano a la última losa entregada — y de vuelta al aula, formando a quienes construirán mañana.</p>
+    </div>
+
+    <div class="sheet-grid reveal">
+      <article class="sheet">
+        <div class="sheet-head"><span>VADGOD / DISEÑO</span><b>PLANOS</b></div>
+        <div class="sheet-body">
+          <span class="sheet-num">HOJA 01/03</span>
+          <h3>Planos &amp; Diseño</h3>
+          <p>Proyectos arquitectónicos y estructurales con cálculo certificado, listos para tu licencia municipal y tu obra.</p>
+          <ul class="sheet-list">
+            <li>Planos arquitectónicos y estructurales</li>
+            <li>Cálculo y memoria descriptiva</li>
+            <li>Gestión de licencias y permisos</li>
+            <li>Modelado y metrados</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-head"><span>VADGOD / EJECUCIÓN</span><b>OBRA</b></div>
+        <div class="sheet-body">
+          <span class="sheet-num">HOJA 02/03</span>
+          <h3>Construcciones</h3>
+          <p>Ejecución integral de obra civil, con supervisión propia, control de calidad y cumplimiento de plazos.</p>
+          <ul class="sheet-list">
+            <li>Construcción de viviendas y edificios</li>
+            <li>Remodelaciones y ampliaciones</li>
+            <li>Obras industriales y comerciales</li>
+            <li>Supervisión y control de calidad</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-head"><span>VADGOD / FORMACIÓN</span><b>CURSOS</b></div>
+        <div class="sheet-body">
+          <span class="sheet-num">HOJA 03/03</span>
+          <h3>Capacitaciones</h3>
+          <p>Programas técnicos para ingenieros, maestros de obra y equipos de campo, dictados por nuestros especialistas.</p>
+          <ul class="sheet-list">
+            <li>Seguridad y normativa en obra</li>
+            <li>Lectura e interpretación de planos</li>
+            <li>Software de diseño estructural</li>
+            <li>Gestión y costos de obra</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESO
+============================================================ -->
+<section class="proceso">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>De la idea a la entrega, en cuatro etapas.</h2>
+    </div>
+    <div class="proc-track reveal">
+      <div class="proc-step">
+        <div class="num">01</div>
+        <h4>Diagnóstico</h4>
+        <p>Visitamos el terreno, escuchamos el proyecto y definimos alcance, presupuesto referencial y plazos.</p>
+      </div>
+      <div class="proc-step">
+        <div class="num">02</div>
+        <h4>Diseño y planos</h4>
+        <p>Elaboramos planos arquitectónicos y estructurales, con cálculo y documentación lista para permisos.</p>
+      </div>
+      <div class="proc-step">
+        <div class="num">03</div>
+        <h4>Construcción</h4>
+        <p>Ejecutamos la obra con cronograma, control de calidad y reportes periódicos de avance.</p>
+      </div>
+      <div class="proc-step">
+        <div class="num">04</div>
+        <h4>Entrega</h4>
+        <p>Cierre, conformidad y acompañamiento post-entrega. Tu obra, documentada y respaldada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OBRAS
+============================================================ -->
+<section id="obras" class="obras">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Portafolio</p>
+      <h2>Obras entregadas.</h2>
+      <p>Una muestra de proyectos ejecutados de inicio a fin por nuestro equipo.</p>
+    </div>
+
+    <div class="obras-grid reveal">
+      <article class="obra-card">
+        <div class="obra-art">
+          <span class="obra-tag">Residencial</span>
+          <img src="https://i.pinimg.com/originals/4f/db/1d/4fdb1dcf11f850f7b2fce2b3790717a2.jpg" alt="Edificio Multifamiliar Las Terrazas" />
+        </div>
+        <div class="obra-info">
+          <div class="meta"><span>Ica</span><span>2024</span></div>
+          <h4>Edificio Multifamiliar Las Terrazas</h4>
+        </div>
+      </article>
+
+      <article class="obra-card">
+        <div class="obra-art">
+          <span class="obra-tag">Comercial</span>
+          <img src="https://constructivo.com/imgPosts/1669099117SRlYT6p0.jpg" alt="Centro Comercial San Lázaro" />
+        </div>
+        <div class="obra-info">
+          <div class="meta"><span>Arequipa</span><span>2023</span></div>
+          <h4>Centro Comercial San Lázaro</h4>
+        </div>
+      </article>
+
+      <article class="obra-card">
+        <div class="obra-art">
+          <span class="obra-tag">Industrial</span>
+          <img src="https://images.pexels.com/photos/4513940/pexels-photo-4513940.jpeg?cs=srgb&dl=pexels-jiyoung-kim-4513940.jpg&fm=jpg" alt="Planta Logística Norte" />
+        </div>
+        <div class="obra-info">
+          <div class="meta"><span>Trujillo</span><span>2023</span></div>
+          <h4>Planta Logística Norte</h4>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CAPACITACIONES
+============================================================ -->
+<section id="capacitaciones" class="capacitaciones">
+  <div class="wrap">
+    <div class="sec-head on-dark reveal">
+      <p class="eyebrow">Formación técnica</p>
+      <h2>Capacitaciones VADGOD.</h2>
+      <p>Llevamos al aula la misma experiencia que aplicamos en obra. Programas presenciales y para empresas.</p>
+    </div>
+
+    <div class="cap-grid reveal">
+      <div class="cap-card featured">
+        <span class="cap-level">Programa insignia</span>
+        <h4>Lectura e Interpretación de Planos</h4>
+        <p>Del símbolo a la obra: aprende a leer planos arquitectónicos y estructurales como un ingeniero residente.</p>
+        <div class="cap-foot"><span>32 horas</span><a href="#contacto">Inscribirme →</a></div>
+      </div>
+      <div class="cap-card">
+        <span class="cap-level">Para equipos de obra</span>
+        <h4>Seguridad y Normativa en Construcción</h4>
+        <p>Estándares de seguridad, normativa vigente y prevención de riesgos para personal de campo.</p>
+        <div class="cap-foot"><span>20 horas</span><a href="#contacto">Inscribirme →</a></div>
+      </div>
+      <div class="cap-card">
+        <span class="cap-level">Para ingenieros</span>
+        <h4>Costos y Gestión de Obra</h4>
+        <p>Metrados, presupuestos y control de cronograma aplicados a proyectos reales.</p>
+        <div class="cap-foot"><span>24 horas</span><a href="#contacto">Inscribirme →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIOS
+============================================================ -->
+<section class="testimonios">
+  <div class="wrap">
+    <div class="test-wrap reveal">
+      <div>
+        <p class="test-quote">“Entregaron la obra <span>antes del plazo</span> y con la documentación impecable, planos as-built incluidos.”</p>
+        <p class="test-who">— Gerente de Proyectos, Constructora asociada</p>
+      </div>
+      <div class="client-marks">
+        <div class="client-mark" title="ISO 9001"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/ISO_9001-2015.svg/200px-ISO_9001-2015.svg.png" alt="ISO 9001"></div>
+        <div class="client-mark" title="Colegio de Ingenieros del Perú"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Colegio_de_Ingenieros_del_Peru.png/200px-Colegio_de_Ingenieros_del_Peru.png" alt="CIP"></div>
+        <div class="client-mark">INMOBILIARIA NORTE</div>
+        <div class="client-mark">GRUPO ANDINO</div>
+        <div class="client-mark">CONSTRUCTORA RIVAS</div>
+        <div class="client-mark">LOGÍSTICA SUR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</section>
+
+<!-- ============================================================
+     NOSOTROS
+============================================================ -->
+<section id="nosotros" class="nosotros">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Nuestro Equipo</p>
+      <h2>Construyendo el futuro desde Ica.</h2>
+      <p>En VADGOD INGS, nuestra misión es transformar la visión de nuestros clientes en estructuras sólidas, seguras y eficientes. Con sede en Ica, Perú, combinamos rigor técnico con innovación constructiva.</p>
+    </div>
+    
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Ingeniero Principal" />
+        <div class="team-info">
+          <h4>Ing. Carlos V.</h4>
+          <span>Director de Proyectos</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Ingeniera Estructural" />
+        <div class="team-info">
+          <h4>Ing. María G.</h4>
+          <span>Jefa de Estructuras</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=400&q=80" alt="Residente de Obra" />
+        <div class="team-info">
+          <h4>Ing. Roberto S.</h4>
+          <span>Residente de Obra</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+============================================================ -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Dudas frecuentes</p>
+      <h2>Preguntas Frecuentes.</h2>
+    </div>
+    
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿En qué ciudades construyen?</span>
+          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Nuestra sede de operaciones se encuentra en Ica, Perú. Ejecutamos proyectos en toda la región y tenemos capacidad logística para desarrollar obras en ciudades aledañas del sur y centro del país.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿El diseño de planos incluye trámites municipales?</span>
+          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Sí, nuestro servicio de diseño estructural y arquitectónico abarca la elaboración del expediente técnico completo y la gestión para obtener la licencia de construcción municipal sin contratiempos.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Dan facilidades de pago?</span>
+          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Trabajamos con un esquema de valorizaciones según avance de obra. Los pagos se dividen en hitos específicos conforme la construcción avanza, brindando total transparencia financiera.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Qué garantía ofrecen tras entregar la obra?</span>
+          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Entregamos la obra con toda la documentación "As-Built", manuales de mantenimiento y garantías sobre estructura e instalaciones, de acuerdo a lo exigido por el Reglamento Nacional de Edificaciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACTO
+============================================================ -->
+<section id="contacto" class="contacto">
+  <div class="wrap">
+    <div class="sec-head on-dark reveal">
+      <p class="eyebrow">Hablemos de tu proyecto</p>
+      <h2>Contáctanos.</h2>
+    </div>
+
+    <div class="contact-wrap reveal">
+      <div class="contact-info">
+        <dl>
+          <div><dt>Oficina</dt><dd>Av. Principal 482, Lima, Perú</dd></div>
+          <div><dt>Teléfono</dt><dd>+51 999 999 999</dd></div>
+          <div><dt>Correo</dt><dd>contacto@vadgodings.com</dd></div>
+          <div><dt>Horario</dt><dd>Lunes a sábado, 9:00 am – 6:00 pm</dd></div>
+        </dl>
+        <a href="https://wa.me/51999999999?text=Hola%20VADGOD%20INGS%2C%20quiero%20una%20cotizaci%C3%B3n" class="contact-whats" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.46 1.29 4.92L2 22l5.31-1.39a9.86 9.86 0 0 0 4.73 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.42 5.83c0 4.55-3.7 8.2-8.25 8.2zm4.52-6.16c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.39-1.99-1.24-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.36-.77-1.86-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.06 0 1.22.89 2.4 1.01 2.56.12.17 1.74 2.74 4.27 3.74.6.26 1.06.41 1.43.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+
+      <form class="cform" id="contactForm">
+        <div class="row2">
+          <div>
+            <label for="cname">Nombre</label>
+            <input id="cname" type="text" required placeholder="Tu nombre completo">
+          </div>
+          <div>
+            <label for="cphone">Teléfono</label>
+            <input id="cphone" type="tel" required placeholder="999 999 999">
+          </div>
+        </div>
+        <div>
+          <label for="cservice">Servicio de interés</label>
+          <select id="cservice">
+            <option>Planos &amp; Diseño</option>
+            <option>Construcciones</option>
+            <option>Capacitaciones</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div>
+          <label for="cmsg">Cuéntanos tu proyecto</label>
+          <textarea id="cmsg" required placeholder="Tipo de obra, ubicación, plazo estimado..."></textarea>
+        </div>
+        <button type="submit" class="submit">Enviar consulta</button>
+        <p class="form-note">Respondemos en menos de 24 horas hábiles.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="brand">
+        <div class="brand-mark"><span>V</span></div>
+        <div class="brand-text">VADGOD INGS<small>Ingeniería &amp; Construcción</small></div>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Empresa</h5>
+          <a href="#servicios">Servicios</a>
+          <a href="#obras">Obras</a>
+          <a href="#nosotros">Nosotros</a>
+        </div>
+        <div class="foot-col">
+          <h5>Formación</h5>
+          <a href="#capacitaciones">Capacitaciones</a>
+          <a href="#contacto">Inscripciones</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contacto</h5>
+          <a href="mailto:contacto@vadgodings.com">contacto@vadgodings.com</a>
+          <a href="tel:+51999999999">+51 999 999 999</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> VADGOD INGS. Todos los derechos reservados.</span>
+      <span>Ica, Perú</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/51999999999?text=Hola%20VADGOD%20INGS%2C%20quiero%20una%20cotizaci%C3%B3n" class="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.46 1.29 4.92L2 22l5.31-1.39a9.86 9.86 0 0 0 4.73 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2zm0 18.1h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.42 5.83c0 4.55-3.7 8.2-8.25 8.2zm4.52-6.16c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.39-1.99-1.24-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.36-.77-1.86-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.06 0 1.22.89 2.4 1.01 2.56.12.17 1.74 2.74 4.27 3.74.6.26 1.06.41 1.43.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+</a>
+
+<script>
+// ---------- Nav scroll state ----------
+const nav = document.getElementById('siteNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive:true });
+
+// ---------- Mobile menu ----------
+const burger = document.getElementById('burger');
+const linksEl = document.querySelector('nav.links');
+burger.addEventListener('click', () => {
+  linksEl.classList.toggle('open');
+  burger.classList.toggle('open');
+});
+linksEl.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    linksEl.classList.remove('open');
+    burger.classList.remove('open');
+  });
+});
+
+// ---------- Reveal on scroll ----------
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// ---------- Stat counters ----------
+const counters = document.querySelectorAll('.stat b[data-count]');
+const countIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    countIO.unobserve(el);
+  });
+}, { threshold: 0.4 });
+counters.forEach(c => countIO.observe(c));
+
+// ---------- Contact form (demo submit -> WhatsApp handoff) ----------
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('cname').value;
+  const phone = document.getElementById('cphone').value;
+  const service = document.getElementById('cservice').value;
+  const msg = document.getElementById('cmsg').value;
+  const text = encodeURIComponent(`Hola VADGOD INGS, soy ${name} (tel: ${phone}). Me interesa: ${service}. ${msg}`);
+  window.open(`https://wa.me/51999999999?text=${text}`, '_blank');
+});
+
+// ---------- FAQ Accordion ----------
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isActive = item.classList.contains('active');
+    
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('active');
+      i.querySelector('.faq-question').classList.remove('active');
+    });
+
+    if (!isActive) {
+      item.classList.add('active');
+      btn.classList.add('active');
+    }
+  });
+});
+
+// ---------- Footer year ----------
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
